@@ -22,9 +22,9 @@ res = json.load(open(f"{SRC}/result.json"))
 # 1 — reaction curve: median fraction realised vs time after the open
 # open from Leg A (10y, n=392), +30/+60/+120m from Leg B (2025-26, n=69), close = 1.0 by definition
 pts = [("Open", 0, 0.859, 0.543, 1.178),
-       ("+30 min", 30, 0.966, 0.766, 1.233),
-       ("+60 min", 60, 1.030, 0.769, 1.165),
-       ("+120 min", 120, 1.012, 0.869, 1.129),
+       ("+60 min", 60, 0.966, 0.766, 1.233),
+       ("+120 min", 120, 1.030, 0.769, 1.165),
+       ("+180 min", 180, 1.012, 0.869, 1.129),
        ("Close", 390, 1.0, 1.0, 1.0)]
 x = list(range(len(pts))); med = [p[2] for p in pts]
 lo = [p[3] for p in pts]; hi = [p[4] for p in pts]

@@ -17,7 +17,12 @@ answer depends on it:
     Leg C below measures +1/+5/+10/+30/+60 min after the open for the
     earnings that fall in that 30-day window.
   * HOURS (regular session): yfinance 1h bars go back ~730 days.
-    Leg B measures open / +30m / +1h / +2h / close for 2025-2026.
+    Leg B measures +60m / +120m / +180m / +240m after the open for
+    2025-2026. CORRECTED 2026-12-10: 1h bars are labelled by bar START
+    and their close is the price at bar END, so the 09:30 bar's close
+    is the +60m price, not +30m. A +30m bucket cannot be measured from
+    1h bars at all — the first version of this script labelled the
+    +60m price as +30m (and +120m as +60m, +180m as +120m).
   * OVERNIGHT + DAYS: daily OHLC goes back decades. Leg A (the 10-year
     leg) measures, for every earnings event 2016-2026, how much of the
     first full session's move was already in the OPEN — i.e. how much
@@ -246,14 +251,12 @@ def main():
         if n_date >= pd.Timestamp("2025-01-01"):
             h = hourly[(hourly["ticker"] == t) & (hourly["ts"].dt.date == n_date.date())].sort_values("ts")
             if not h.empty:
-                def price_at(minutes_after_open):
-                    # hourly bars are labelled by bar start; take the bar covering that time
-                    target = h.iloc[0]["ts"] + pd.Timedelta(minutes=minutes_after_open)
-                    past = h[h["ts"] <= target]
-                    return float(past.iloc[-1]["close"]) * f_adj if not past.empty else np.nan
+                # 1h bars are labelled by bar START; close = price at bar END.
+                # Bar 0 (09:30) closes at 10:30 = +60m, bar 1 closes +120m, etc.
+                # There is NO +30m bucket in 1h data — do not invent one.
                 b = dict(rec)
-                for label, mins in [("30m", 30), ("60m", 60), ("120m", 120)]:
-                    p = price_at(mins)
+                for label, idx in [("60m", 0), ("120m", 1), ("180m", 2), ("240m", 3)]:
+                    p = float(h.iloc[idx]["close"]) * f_adj if idx < len(h) else np.nan
                     b[f"frac_{label}"] = ((p / pre - 1) / total) if abs(total) >= MIN_TOTAL and p == p else np.nan
                 rows_b.append(b)
 
@@ -264,7 +267,9 @@ def main():
                 c = dict(rec)
                 open_ts = m.iloc[0]["ts"]
                 for label, mins in [("1m", 1), ("5m", 5), ("10m", 10), ("30m", 30), ("60m", 60)]:
-                    past = m[m["ts"] <= open_ts + pd.Timedelta(minutes=mins)]
+                    # 1m bars are labelled by start; close = price 1 min later.
+                    # Price at +k min = close of the bar starting at open+k-1.
+                    past = m[m["ts"] <= open_ts + pd.Timedelta(minutes=mins - 1)]
                     p = float(past.iloc[-1]["close"]) * f_adj if not past.empty else np.nan
                     c[f"frac_{label}"] = ((p / pre - 1) / total) if abs(total) >= MIN_TOTAL and p == p else np.nan
                 rows_c.append(c)
@@ -288,7 +293,7 @@ def main():
         "legA_median_abs_total_pct": round(float(A["total_pct"].abs().median()), 2) if len(A) else None,
         "legA_frac_at_open": agg(A, ["frac_at_open"]),
         "legA_frac_5d_vs_1d": agg(A, ["frac_5d_vs_1d"]),
-        "legB_events": int(len(B)), "legB_frac": agg(B, ["frac_30m", "frac_60m", "frac_120m"]),
+        "legB_events": int(len(B)), "legB_frac": agg(B, ["frac_60m", "frac_120m", "frac_180m", "frac_240m"]),
         "legC_events": int(len(C)), "legC_frac": agg(C, ["frac_1m", "frac_5m", "frac_10m", "frac_30m", "frac_60m"]),
         "per_ticker_legA": (A.groupby("ticker")["frac_at_open"]
                             .agg(["count", "median", "mean"]).round(3).to_dict("index")

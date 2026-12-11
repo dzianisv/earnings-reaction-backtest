@@ -5,10 +5,14 @@ in the first second, 90% in 10 minutes — or 99% in the first second, so there
 is nothing to catch?
 
 **Answer: not 99% in the first second.** Median event: **86% of the
-first-session move is already in the open, 97% by 30 minutes after the open.**
+first-session move is already in the open, 97% by 60 minutes after the open.**
+
+> **Correction 2026-12-10:** the first version said 97% by +30 min — wrong.
+> A bar-timing bug labelled the +60m price as +30m. Corrected to +60 min;
+> there is no +30m measurement in this backtest (1h bars cannot give one).
 But the median hides a wide spread — in 43% of events the open is under 80%
 of the close move, and in 9% the open is in the opposite direction to the
-close. The reaction is fast, but the first 30–60 minutes of regular trading
+close. The reaction is fast, but the first 1–2 hours of regular trading
 still hold real movement. It is not all done at the open.
 
 ![Reaction curve](charts/chart1_reaction_curve.png)

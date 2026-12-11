@@ -67,6 +67,20 @@ def test_open_is_not_raw_vs_adjusted_bug():
         assert 0.3 < v["median"] < 1.2, (ticker, v)
 
 
+def test_legB_has_no_30m_bucket():
+    """Regression test for the 2026-12-10 bar-timing bug: 1h bars are
+    labelled by bar START and close at bar END, so the 09:30 bar's close
+    is the +60m price, not +30m. The first version labelled it +30m.
+    Leg B buckets must be exactly +60/+120/+180/+240m."""
+    res = json.loads((DATA / "result.json").read_text())
+    buckets = [b["bucket"] for b in res["legB_frac"]]
+    assert buckets == ["frac_60m", "frac_120m", "frac_180m", "frac_240m"]
+    assert "frac_30m" not in buckets
+    by_bucket = {b["bucket"]: b["median"] for b in res["legB_frac"]}
+    assert by_bucket["frac_60m"] == 0.966
+    assert by_bucket["frac_120m"] == 1.03
+
+
 def test_legs_are_consistent():
     legA = pd.read_csv(DATA / "legA_daily_10y.csv")
     legB = pd.read_csv(DATA / "legB_hourly_2025_2026.csv")

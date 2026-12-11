@@ -48,7 +48,7 @@
   "legB_events": 79,
   "legB_frac": [
     {
-      "bucket": "frac_30m",
+      "bucket": "frac_60m",
       "n": 69,
       "median": 0.966,
       "mean": 0.884,
@@ -58,7 +58,7 @@
       "share_gt_90pct": 0.623
     },
     {
-      "bucket": "frac_60m",
+      "bucket": "frac_120m",
       "n": 69,
       "median": 1.03,
       "mean": 0.935,
@@ -68,7 +68,7 @@
       "share_gt_90pct": 0.652
     },
     {
-      "bucket": "frac_120m",
+      "bucket": "frac_180m",
       "n": 69,
       "median": 1.012,
       "mean": 0.926,
@@ -76,6 +76,16 @@
       "p75": 1.129,
       "share_gt_80pct": 0.797,
       "share_gt_90pct": 0.71
+    },
+    {
+      "bucket": "frac_240m",
+      "n": 69,
+      "median": 1.025,
+      "mean": 0.993,
+      "p25": 0.93,
+      "p75": 1.122,
+      "share_gt_80pct": 0.841,
+      "share_gt_90pct": 0.754
     }
   ],
   "legC_events": 2,
@@ -83,50 +93,50 @@
     {
       "bucket": "frac_1m",
       "n": 2,
-      "median": 0.558,
-      "mean": 0.558,
-      "p25": -0.072,
-      "p75": 1.188,
+      "median": 0.788,
+      "mean": 0.788,
+      "p25": 0.007,
+      "p75": 1.568,
       "share_gt_80pct": 0.5,
       "share_gt_90pct": 0.5
     },
     {
       "bucket": "frac_5m",
       "n": 2,
-      "median": 1.125,
-      "mean": 1.125,
-      "p25": 0.452,
-      "p75": 1.797,
+      "median": 0.807,
+      "mean": 0.807,
+      "p25": 0.105,
+      "p75": 1.51,
       "share_gt_80pct": 0.5,
       "share_gt_90pct": 0.5
     },
     {
       "bucket": "frac_10m",
       "n": 2,
-      "median": 1.057,
-      "mean": 1.057,
-      "p25": 0.51,
-      "p75": 1.604,
+      "median": 0.97,
+      "mean": 0.97,
+      "p25": 0.363,
+      "p75": 1.578,
       "share_gt_80pct": 0.5,
       "share_gt_90pct": 0.5
     },
     {
       "bucket": "frac_30m",
       "n": 2,
-      "median": 0.849,
-      "mean": 0.849,
-      "p25": 0.497,
-      "p75": 1.201,
+      "median": 0.757,
+      "mean": 0.757,
+      "p25": 0.449,
+      "p75": 1.064,
       "share_gt_80pct": 0.5,
       "share_gt_90pct": 0.5
     },
     {
       "bucket": "frac_60m",
       "n": 2,
-      "median": 0.918,
-      "mean": 0.918,
-      "p25": 0.669,
-      "p75": 1.168,
+      "median": 0.822,
+      "mean": 0.822,
+      "p25": 0.597,
+      "p75": 1.047,
       "share_gt_80pct": 0.5,
       "share_gt_90pct": 0.5
     }
